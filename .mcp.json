@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "xcubes": {
+      "type": "http",
+      "url": "https://xcubes-api.azurewebsites.net/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${XCUBES_API_KEY}"
+      }
+    }
+  }
+}

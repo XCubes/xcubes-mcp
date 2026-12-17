@@ -25,7 +25,7 @@ https://xcubes-api.azurewebsites.net/api/mcp
 
 3. Run `claude mcp list` and check that `xcubes` is connected.
 
-The key is the only credential. No environment variable is needed.
+The key is the only credential. To share the setup with a team instead, copy this repository's [`.mcp.json`](.mcp.json) into your project: it reads the key from the `XCUBES_API_KEY` environment variable, so the key stays out of the file.
 
 ### Claude on the web and desktop
 

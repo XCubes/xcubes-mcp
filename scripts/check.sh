@@ -9,8 +9,8 @@ check() { # label, expected, actual
 }
 status() { curl -sSL --retry 3 --max-time 60 -o /dev/null -w '%{http_code}' "$@"; }
 
-servers=$(grep -oE 'https://[^ "]+/api/mcp' README.md | sort -u)
-check "README names one server URL" 1 "$(printf '%s\n' "$servers" | grep -c .)"
+servers=$(grep -ohE 'https://[^ "]+/api/mcp' README.md .mcp.json | sort -u)
+check "README and .mcp.json name one server URL" 1 "$(printf '%s\n' "$servers" | grep -c .)"
 server=$(printf '%s\n' "$servers" | head -n 1)
 check "$server asks for sign-in" 401 \
   "$(status -X POST -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' "$server")"
