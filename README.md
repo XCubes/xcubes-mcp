@@ -6,7 +6,7 @@ XCubes is a multidimensional spreadsheet for finance teams: budgets, forecasts, 
 
 The server is **hosted by XCubes**: there is nothing to run yourself. XCubes is a closed-source service, so this repository holds the connection instructions, not the server's code.
 
-**You need:** an XCubes account ([sign up](https://www.xcubes.net/register)) and, for Claude Code, an XCubes API key.
+**You need:** an XCubes account ([sign up](https://www.xcubes.net/register)). Most clients sign in with it, so no API key is needed.
 
 ```
 https://xcubes-api.azurewebsites.net/api/mcp
@@ -15,6 +15,20 @@ https://xcubes-api.azurewebsites.net/api/mcp
 ## Install
 
 ### Claude Code
+
+1. Run this command in a terminal:
+
+   ```bash
+   claude mcp add --transport http xcubes https://xcubes-api.azurewebsites.net/api/mcp
+   ```
+
+2. Start Claude Code, type `/mcp`, choose `xcubes` and sign in with your XCubes email and password.
+
+The sign-in lasts 90 days.
+
+#### With an API key
+
+Use a key if you sign in to XCubes with Google or Microsoft and have no password, if you work where no browser is available, or to limit what Claude Code can reach.
 
 1. In XCubes, open **Settings → API → API Keys** and click **Create API Key**. Copy the key: it is shown only once.
 2. Run this command, replacing `<your-api-key>`:
@@ -25,7 +39,7 @@ https://xcubes-api.azurewebsites.net/api/mcp
 
 3. Run `claude mcp list` and check that `xcubes` is connected.
 
-The key is the only credential. To share the setup with a team instead, copy this repository's [`.mcp.json`](.mcp.json) into your project: it reads the key from the `XCUBES_API_KEY` environment variable, so the key stays out of the file.
+To share the setup with a team, copy this repository's [`.mcp.json`](.mcp.json) into your project: it reads the key from the `XCUBES_API_KEY` environment variable, so the key stays out of the file.
 
 ### Claude on the web and desktop
 
