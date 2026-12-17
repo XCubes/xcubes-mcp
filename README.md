@@ -22,13 +22,13 @@ https://xcubes-api.azurewebsites.net/api/mcp
    claude mcp add --transport http xcubes https://xcubes-api.azurewebsites.net/api/mcp
    ```
 
-2. Start Claude Code, type `/mcp`, choose `xcubes` and sign in with your XCubes email and password.
+2. Start Claude Code, type `/mcp`, choose `xcubes` and sign in with Google, Microsoft or your email and password, as you do on XCubes.
 
 The sign-in lasts 90 days.
 
 #### With an API key
 
-Use a key if you sign in to XCubes with Google or Microsoft and have no password, if you work where no browser is available, or to limit what Claude Code can reach.
+Use a key if you work where no browser is available, or to limit what Claude Code can reach.
 
 1. In XCubes, open **Settings → API → API Keys** and click **Create API Key**. Copy the key: it is shown only once.
 2. Run this command, replacing `<your-api-key>`:
